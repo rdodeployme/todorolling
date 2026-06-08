@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JUNK OS Preview</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: #050505;
+        background: radial-gradient(circle at top left, rgba(0,237,0,.08), transparent 28rem), linear-gradient(180deg,#fff 0,#f5f5f5 45%,#eee 100%);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .app { min-height: 100vh; display: grid; grid-template-columns: 280px minmax(0,1fr); }
+      aside { position: sticky; top: 0; height: 100vh; padding: 16px; background: #050505; color: white; border-right: 1px solid #27272a; }
+      .brand { display: flex; gap: 12px; align-items: center; padding: 12px 8px; }
+      .mark { width: 36px; height: 36px; border-radius: 6px; background: #00ed00; color: #050505; display: grid; place-items: center; font-weight: 900; }
+      .brand strong, .brand span { display: block; }
+      .brand span { color: #a1a1aa; font-size: 12px; margin-top: 2px; }
+      nav { display: grid; gap: 4px; margin-top: 16px; }
+      nav a { color: #d4d4d8; text-decoration: none; min-height: 40px; padding: 10px 12px; border-radius: 6px; font-size: 14px; font-weight: 700; display: flex; gap: 10px; align-items: center; }
+      nav a.active { background: white; color: #050505; }
+      nav i { width: 8px; height: 8px; border-radius: 999px; background: #00ed00; display: inline-block; }
+      .rule { margin-top: 24px; border: 1px solid #27272a; background: #09090b; border-radius: 8px; padding: 16px; }
+      .rule b { color: #00ed00; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+      .rule p { color: #d4d4d8; font-size: 14px; line-height: 1.5; }
+      main { padding: 16px 32px 40px; min-width: 0; }
+      header, .wrap { max-width: 1280px; margin: 0 auto; }
+      header { background: rgba(255,255,255,.88); border: 1px solid #e4e4e7; border-radius: 8px; padding: 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+      header p { margin: 0; color: #71717a; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+      header h1 { margin: 4px 0 0; font-size: 20px; }
+      .button { background: #050505; color: white; padding: 10px 16px; border-radius: 6px; font-weight: 800; font-size: 14px; text-decoration: none; }
+      .wrap { margin-top: 16px; display: grid; gap: 16px; }
+      .hero { background: #050505; color: white; border-radius: 8px; padding: 32px; box-shadow: 0 24px 70px rgba(0,0,0,.11); }
+      .eyebrow { color: #00ed00; font-size: 11px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 14px; }
+      .hero h2 { margin: 0; font-size: 64px; line-height: .95; letter-spacing: 0; }
+      .hero h3 { margin: 14px 0 0; font-size: 22px; }
+      .hero p:last-child { color: #d4d4d8; line-height: 1.7; font-size: 16px; max-width: 560px; white-space: pre-line; }
+      .stats { display: grid; grid-template-columns: repeat(6,1fr); gap: 16px; }
+      .card, .section { background: white; border: 1px solid #e4e4e7; border-radius: 8px; padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+      .card small { display: block; color: #71717a; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; min-height: 26px; }
+      .card strong { display: block; font-size: 30px; margin-top: 10px; }
+      .card p { color: #52525b; font-size: 13px; line-height: 1.35; }
+      .dot { float: right; width: 8px; height: 8px; border-radius: 999px; background: #00ed00; margin-top: -24px; }
+      .grid { display: grid; grid-template-columns: 1.45fr .8fr; gap: 16px; }
+      .section h4 { margin: 0 0 16px; font-size: 14px; }
+      .row { display: grid; grid-template-columns: 1fr auto .75fr 1.35fr; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #f4f4f5; font-size: 14px; }
+      .row:last-child { border-bottom: 0; }
+      .row b { font-size: 15px; }
+      .chip { border: 1px solid #d4d4d8; border-radius: 999px; padding: 5px 9px; font-size: 12px; font-weight: 800; background: white; white-space: nowrap; }
+      .chip.dark { background: #050505; color: white; border-color: #050505; }
+      .chip.green { background: #00ed00; color: #050505; border-color: #00ed00; }
+      .decision { background: #050505; color: white; border-radius: 8px; padding: 18px; align-self: start; }
+      .decision b { color: #00ed00; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+      .decision h4 { font-size: 22px; margin: 18px 0 10px; }
+      .decision p { color: #d4d4d8; line-height: 1.55; }
+      .lower { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .mini { background: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px; padding: 14px; margin-top: 10px; }
+      .mini h5 { margin: 0; font-size: 15px; }
+      .mini p { color: #52525b; margin: 10px 0 0; font-size: 14px; line-height: 1.45; }
+      .queue { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+      .num { width: 32px; height: 32px; border-radius: 6px; background: #050505; color: #00ed00; display: grid; place-items: center; font-weight: 900; font-size: 14px; }
+      .page-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .page-card { background: white; border: 1px solid #e4e4e7; border-radius: 8px; padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+      .page-card h4 { margin: 0; font-size: 16px; }
+      .page-card p { color: #52525b; font-size: 14px; line-height: 1.5; }
+      .page-card ul { margin: 12px 0 0; padding-left: 18px; color: #3f3f46; font-size: 14px; line-height: 1.6; }
+      .idea-layout { display: grid; grid-template-columns: minmax(0,1fr) 420px; gap: 16px; align-items: start; }
+      .idea-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+      .idea-tile { width: 100%; text-align: left; cursor: pointer; background: white; border: 1px solid #e4e4e7; border-radius: 8px; padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+      .idea-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+      .idea-tile.active { border-color: #050505; box-shadow: 0 0 0 3px rgba(0,237,0,.28); }
+      .idea-tile small, .mockup small { color: #71717a; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+      .idea-tile h4 { margin: 8px 0 0; font-size: 16px; }
+      .idea-tile p { margin: 10px 0 0; color: #52525b; font-size: 14px; line-height: 1.5; }
+      .mockup { position: sticky; top: 16px; background: white; border: 1px solid #e4e4e7; border-radius: 8px; padding: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.11); }
+      .mockup-hero { background: #050505; color: white; border-radius: 8px; padding: 20px; }
+      .mockup-hero small { color: #00ed00; }
+      .mockup-hero h3 { margin: 12px 0 0; font-size: 26px; }
+      .mockup-hero p { color: #d4d4d8; font-size: 14px; line-height: 1.6; }
+      .mockup-panel { margin-top: 12px; border: 1px solid #e4e4e7; border-radius: 8px; background: #fafafa; padding: 14px; }
+      .mockup-panel h5 { margin: 0 0 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #71717a; }
+      .mockup-panel ul { margin: 0; padding-left: 18px; color: #3f3f46; font-size: 14px; line-height: 1.6; }
+      @media (max-width: 1000px) {
+        .app { display: block; }
+        aside { position: static; height: auto; }
+        nav { grid-template-columns: repeat(2,1fr); }
+        main { padding: 16px; }
+        .stats, .grid, .lower, .queue, .page-card-grid, .idea-layout, .idea-grid { grid-template-columns: 1fr; }
+        .row { grid-template-columns: 1fr; gap: 8px; }
+        .hero h2 { font-size: 44px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <div class="brand"><div class="mark">J</div><div><strong>JUNK OS</strong><span>Private command centre</span></div></div>
+        <nav id="preview-nav">
+          <a href="#command-centre" class="active"><i></i>Command Centre</a><a href="#ideas-inbox"><i></i>Ideas Inbox</a><a href="#projects"><i></i>Projects</a><a href="#opportunities"><i></i>Opportunities</a><a href="#service-lines"><i></i>Service Lines</a><a href="#territories"><i></i>Territories</a><a href="#content-engine"><i></i>Content Engine</a><a href="#website-pages"><i></i>Website & Pages</a><a href="#assets"><i></i>Assets</a><a href="#decisions"><i></i>Decisions</a><a href="#competitor-intel"><i></i>Competitor Intel</a><a href="#innovation-lab"><i></i>Innovation Lab</a><a href="#meeting-notes"><i></i>Meeting Notes</a>
+        </nav>
+        <div class="rule"><b>System Rule</b><p>Idea to opportunity to project to asset to execution.</p></div>
+      </aside>
+      <main>
+        <header><div><p>JUNK Growth Operating System</p><h1 id="preview-title">JUNK OS</h1></div><a class="button" href="#ideas-inbox">New idea</a></header>
+        <div class="wrap" id="preview-content">
+          <section class="hero"><p class="eyebrow">Command Centre</p><h2>JUNK OS</h2><h3>Growth, Operations, Expansion & Innovation Hub</h3><p>Google captures demand.
+JUNK OS builds everything around it.</p></section>
+          <section class="stats">
+            <div class="card"><small>Active Projects</small><strong>12</strong><span class="dot"></span><p>Growth systems in motion</p></div>
+            <div class="card"><small>Decisions Needed</small><strong>8</strong><span class="dot"></span><p>Richard blockers to clear</p></div>
+            <div class="card"><small>Ideas Inbox</small><strong>24</strong><span class="dot"></span><p>Structured for triage</p></div>
+            <div class="card"><small>Opportunities</small><strong>$420k+</strong><span class="dot"></span><p>Modelled upside</p></div>
+            <div class="card"><small>Service Lines</small><strong>8</strong><span class="dot"></span><p>Core plus experiments</p></div>
+            <div class="card"><small>Territories</small><strong>12</strong><span class="dot"></span><p>Active and expansion</p></div>
+          </section>
+          <section class="grid">
+            <div class="section">
+              <h4>Current Priorities</h4>
+              <div class="row"><b>Volume Calculator</b><span class="chip dark">Build</span><span>Ryan</span><span>Lock calculator flow, pricing logic and lead capture handoff</span></div>
+              <div class="row"><b>Council Strategy</b><span class="chip">Research</span><span>Ryan / Richard</span><span>Choose first council target and pilot angle</span></div>
+              <div class="row"><b>Polystyrene Collection</b><span class="chip">Validate</span><span>Ops / Richard</span><span>Confirm machine capability, collection economics and filming plan</span></div>
+              <div class="row"><b>Pallet Collection</b><span class="chip">Idea</span><span>Growth</span><span>Interview warehouse prospects and test B2B outreach</span></div>
+              <div class="row"><b>Tyre Recycling</b><span class="chip">Research</span><span>Ops / Richard</span><span>Confirm compliant recycling pathway and target customers</span></div>
+              <div class="row"><b>HubSpot Reactivation</b><span class="chip">Waiting Access</span><span>Ryan</span><span>Segment past leads/customers once CRM access is available</span></div>
+              <div class="row"><b>Business Outreach</b><span class="chip">Planning</span><span>Ryan</span><span>Build first partner list and outreach sequence</span></div>
+              <div class="row"><b>Content Engine</b><span class="chip">Planning</span><span>Ryan / Team</span><span>Approve filming day and content capture checklist</span></div>
+            </div>
+            <div class="decision"><b>Richard Decision</b><h4>What Richard Needs To Decide</h4><p>Clear these decisions and JUNK OS can convert waiting ideas into projects, proof assets, outreach and execution.</p></div>
+          </section>
+          <section class="lower">
+            <div class="section"><h4>Richard Decisions Needed</h4><div class="mini"><h5>Which service line launches first?</h5><p>Poly, pallets, tyres or mattresses.</p></div><div class="mini"><h5>Which council should we approach first?</h5><p>Pick first target and pilot angle.</p></div><div class="mini"><h5>Approve calculator flow?</h5><p>Decide lead capture before or after estimate.</p></div><div class="mini"><h5>Confirm visible marking status?</h5><p>Creative concept only. Requires permission and safety review.</p></div></div>
+            <div class="section"><h4>Recently Added Ideas</h4><div class="mini"><h5>Storage facility partnership</h5><p>Preferred clean-out partner and referral code.</p></div><div class="mini"><h5>Poly collection for retailers</h5><p>Furniture and appliance retailer waste stream.</p></div><div class="mini"><h5>No More Junk photo-quote site</h5><p>Future product concept, not current build.</p></div><div class="mini"><h5>Transfer station landing pages</h5><p>Council and problem-material support angle.</p></div></div>
+          </section>
+          <section class="section"><h4>What Ryan Should Work On Next</h4><div class="queue"><div class="mini"><div class="num">1</div><p>Turn strategy into objects in JUNK OS</p></div><div class="mini"><div class="num">2</div><p>Flesh out volume calculator project</p></div><div class="mini"><div class="num">3</div><p>Build council pitch canvas</p></div><div class="mini"><div class="num">4</div><p>Build outreach program structure</p></div><div class="mini"><div class="num">5</div><p>Add HubSpot reactivation plan</p></div><div class="mini"><div class="num">6</div><p>Add service-line feasibility cards</p></div></div></section>
+        </div>
+      </main>
+    </div>
+    <script>
+      const commandCentre = document.getElementById("preview-content").innerHTML;
+      const title = document.getElementById("preview-title");
+      const navLinks = Array.from(document.querySelectorAll("#preview-nav a"));
+      const pages = {
+        "command-centre": { title: "JUNK OS", html: commandCentre },
+        "ideas-inbox": {
+          title: "Ideas Inbox",
+          html: ""
+        },
+        projects: {
+          title: "Projects",
+          html: page("Projects", "Active workstreams with owners, blockers, Richard decisions, tasks, assets and landing pages.", [
+            ["Volume Calculator", "Build / Ryan / Decide calculator lead capture timing"],
+            ["Council Strategy", "Research / Ryan + Richard / Pick first council and pilot offer"],
+            ["Polystyrene Collection", "Validate / Ops + Richard / Confirm economics and film machine"],
+            ["Business Outreach", "Planning / Ryan / Build partner list and offer cards"],
+            ["Facebook Group System", "Planning / Social + Ryan / Build group tracker"],
+            ["Sydney Comparison Report", "Needed / Ryan / Compare Sydney against Canberra"]
+          ])
+        },
+        opportunities: {
+          title: "Opportunities",
+          html: page("Opportunities", "Growth beyond Google: councils, CRM, B2B outreach, referrals, local community and service-line expansion.", [
+            ["Roadmap", "8 phase cards from foundation to scale/optimise"],
+            ["Lead Handling & CRM", "New Lead -> Contacted -> Quoted -> Booked -> Completed -> Review -> Referral -> Reactivation"],
+            ["Outreach Programs", "Property managers, storage facilities, warehouses, retailers, builders, councils and Vinnies"],
+            ["Reviews & Referrals", "10% leave-behind cards, QR codes, partner cards and previous customer campaigns"]
+          ])
+        },
+        "service-lines": {
+          title: "Service Lines",
+          html: page("Service Lines", "Feasibility cards for every JUNK ecosystem service line.", [
+            ["General Junk Removal", "Active / Connect to volume calculator and content proof"],
+            ["Polystyrene Collection", "Validate / Machine video, reporting and economics needed"],
+            ["Pallet Collection", "Idea / Interview warehouses and confirm reuse/disposal pathway"],
+            ["Tyre Recycling", "Research / Confirm compliant recycling pathway"],
+            ["Mattress Collection", "Active / Expand into hotels, institutions and councils"],
+            ["Illegal Dumping Support", "Planning / Council pilot angle"]
+          ])
+        },
+        territories: {
+          title: "Territories",
+          html: page("Territories", "Territory command centre for operators, councils, suburbs, service lines, Google locations and Facebook groups.", [
+            ["Brisbane", "Active / Todd + QLD team / Build council and B2B target list"],
+            ["Melbourne", "Active / Audit Google locations and previous customer reactivation"],
+            ["Sydney", "Research / Denis + Sydney team / Build comparison report"],
+            ["Canberra", "Launch test / Puneet + Canberra team / Build charity, council and FB lists"],
+            ["Bendigo, Echuca, Shepparton", "New franchise/operator growth"],
+            ["Gold Coast, Sunshine Coast, Goulburn, Yass", "Expansion and regional mapping"]
+          ])
+        },
+        "content-engine": {
+          title: "Content Engine",
+          html: page("Content Engine", "Content capture system for proof, education, Meta, Facebook groups, councils, B2B outreach and operator training.", [
+            ["Truck Volume Explainer", "Show full shed/garage, items beside truck, loaded truck and CTA"],
+            ["Poly Machine Explainer", "Show machine process and why it matters"],
+            ["Small / Medium / Large Load Series", "Teach volume visually"],
+            ["Illegal Dumping Education", "Council/community content"],
+            ["Vinnies Partnership Story", "Needs permission before publishing"],
+            ["Content Reuse Matrix", "Website, Meta, FB groups, council outreach, B2B and operator training"]
+          ])
+        },
+        "website-pages": {
+          title: "Website & Pages",
+          html: page("Website & Pages", "Landing page tracker for calculator, service lines, councils, B2B audiences and future product concepts.", [
+            ["Volume Calculator", "Build / CTA: Calculate your JUNK"],
+            ["Polystyrene Collection", "Draft / Retailers, warehouses and councils"],
+            ["Council Support", "Draft / Discuss a pilot"],
+            ["Storage Facilities", "Idea / Preferred clean-out partner"],
+            ["No More Junk Photo Quote", "Innovation Lab / Future concept"],
+            ["Previous Customer Reactivation", "Waiting CRM Access"]
+          ])
+        },
+        assets: {
+          title: "Assets",
+          html: page("Assets", "Proof, media, PDFs, scripts, landing pages and reports needed to ship the strategy.", [
+            ["Truck Volume Video Set", "Needed / Job permission required"],
+            ["Poly Machine Explainer", "Needed / Internal approval"],
+            ["Council Capability Statement", "Needed / Council-safe language"],
+            ["10% Off Leave-Behind Card", "Concept / Offer approval needed"],
+            ["Sydney Comparison Report", "Needed / Internal"],
+            ["Vinnies Partnership Story", "Permission needed"]
+          ])
+        },
+        decisions: {
+          title: "Decisions",
+          html: page("Decisions", "Richard decision log for blocked work and strategic choices.", [
+            ["First service line launch", "Needed / Poly, pallets, tyres or mattresses"],
+            ["First council target", "Needed / Which council first"],
+            ["Calculator lead capture timing", "Needed / Before or after estimate"],
+            ["First filming day", "Needed / Approve job/content capture"],
+            ["Priority territories", "Needed / Confirm focus"],
+            ["Visible marking concept status", "Needed / Keep as optional test requiring permission and safety review"]
+          ])
+        },
+        "competitor-intel": {
+          title: "Competitor Intel",
+          html: page("Competitor Intel", "Market observations turned into JUNK actions.", [
+            ["Storage King volume education", "JUNK needs calculator + fast call/SMS flow + videos"],
+            ["1800-GOT-JUNK search positioning", "Win with transparency, price clarity and proof"],
+            ["Bedcollect booking flow", "Mobile-first instant pricing reference"],
+            ["Competitor unclear pricing", "Opportunity for photo-based estimates"],
+            ["Council hard waste pages", "Build council support/illegal dumping content"]
+          ])
+        },
+        "innovation-lab": {
+          title: "Innovation Lab",
+          html: page("Innovation Lab", "Future concepts that may become products, operating models or pilots.", [
+            ["Uber-style Operator Model", "Explore / Controlled approved collector network"],
+            ["No More Junk Photo Quote Site", "Concept / Possible no.com.au idea"],
+            ["Guaranteed Photo Pricing", "Concept / Pricing accuracy risk"],
+            ["AI-Assisted Quoting", "Future / Photo/item recognition support"],
+            ["Transfer Station Partnerships", "Explore / Problem material support"],
+            ["Parking Lot", "Unsafe or unapproved ideas stay labelled and reviewed"]
+          ])
+        },
+        "meeting-notes": {
+          title: "Meeting Notes",
+          html: page("Meeting Notes", "Founder notes with ideas, decisions, actions and follow-ups.", [
+            ["Current discussion", "Build JUNK OS as central growth operating system beyond Google"],
+            ["Decisions", "Private command centre, file-based content, Google as support layer"],
+            ["Actions", "Add roadmap, projects, objects, service-line strategy, outreach and CRM systems"],
+            ["Follow-ups", "Review with Richard, pick first service line, approve filming day"]
+          ])
+        }
+      };
+
+      function page(heading, summary, cards) {
+        return `<section class="hero"><p class="eyebrow">${heading}</p><h2>${heading}</h2><h3>${summary}</h3><p>Google captures demand.\nJUNK OS builds everything around it.</p></section><section class="page-card-grid">${cards.map(([h, p]) => `<article class="page-card"><h4>${h}</h4><p>${p}</p></article>`).join("")}</section>`;
+      }
+
+      const previewIdeas = [
+        { title: "Council-sponsored hard waste days", category: "Council", status: "Inbox", value: "High", complexity: "Medium", description: "Pilot council-backed clean-up days for hard waste, overflow and problem materials.", next: "Define pilot structure", mockup: "Council Pilot Canvas", becomes: ["Pilot offer", "Council-safe language", "Proof and reporting needs"], notes: "Use waste diversion, community education and resource recovery language." },
+        { title: "Storage facility partnership", category: "Partnership", status: "Shortlisted", value: "High", complexity: "Low", description: "Preferred clean-out/referral partner for storage operators and abandoned units.", next: "Build outreach list and offer", mockup: "Partner Offer Mockup", becomes: ["Storage facility flyer", "Referral code", "Landing page"], notes: "Good first B2B outreach test." },
+        { title: "Spot the Truck campaign", category: "Marketing", status: "Inbox", value: "Medium", complexity: "Low", description: "Local presence campaign built around seeing JUNK trucks in the wild.", next: "Define content/competition mechanic", mockup: "Campaign Sketch", becomes: ["Social post template", "Local content angle", "Brand-safe mechanic"], notes: "Keep permission-safe and simple." },
+        { title: "Poly collection for retailers", category: "Service Line", status: "Shortlisted", value: "High", complexity: "Medium", description: "Retailer-focused polystyrene collection for bulky packaging waste.", next: "Build retailer target list", mockup: "Service Offer Mockup", becomes: ["Retailer offer card", "Machine explainer video", "Poly landing page"], notes: "Furniture and appliance retailers are strongest first audience." },
+        { title: "Warehouse pallet service", category: "Service Line", status: "Inbox", value: "Medium", complexity: "Medium", description: "Specific pallet collection and clean-up offer for warehouses and industrial sites.", next: "Interview warehouses", mockup: "B2B Offer Mockup", becomes: ["Recurring collection model", "Before/after proof", "Unit economics test"], notes: "Validate repeat collection model and margin before launch." },
+        { title: "Leave-behind 10% off card", category: "Referral / Retention", status: "Shortlisted", value: "Medium", complexity: "Low", description: "After-job card with QR code for next booking or referral offer.", next: "Draft card offer and design", mockup: "Leave-Behind Card", becomes: ["QR card", "Referral code", "Review follow-up"], notes: "Confirm whether offer is for customer, friend, or both." },
+        { title: "Visible pallet marking concept", category: "Guerrilla / Local Presence", status: "Parking Lot", value: "Unknown", complexity: "Medium", description: "Loose creative local-presence concept only.", next: "Safety/permission review before any test", mockup: "Safety Review Board", becomes: ["Permission review", "Brand-risk note", "Optional test boundary"], notes: "Not approved. Requires explicit permission, safety review and brand-risk review." },
+        { title: "HubSpot reactivation sequence", category: "CRM / Reactivation", status: "Waiting Access", value: "High", complexity: "Medium", description: "Reactivate past customers, unbooked quotes, old leads and commercial contacts once CRM access is available.", next: "Segment customers/leads once access available", mockup: "CRM Sequence Mockup", becomes: ["Past customer segment", "10% off campaign", "Referral trigger"], notes: "Wait for access and consent fields before final campaign." },
+        { title: "No More Junk photo-quote site", category: "Product / Website", status: "Innovation Lab", value: "High", complexity: "High", description: "One-page photo-based quoting idea, possibly no.com.au or separate product/brand.", next: "Decide whether this is separate brand/product", mockup: "Product Concept Mockup", becomes: ["Photo upload flow", "Clear pricing promise", "Risk controls"], notes: "Treat as future product until pricing risk and operations are clear." },
+        { title: "Price transparency landing page", category: "Website", status: "Inbox", value: "High", complexity: "Medium", description: "Clear pricing, photo estimates, guaranteed or explainable pricing and mobile-first booking.", next: "Define pricing claim and proof", mockup: "Landing Page Mockup", becomes: ["Pricing proof", "Estimate explanation", "Photo quote CTA"], notes: "Be careful with price-match messaging until approved." },
+        { title: "Truck volume explainer series", category: "Content", status: "Shortlisted", value: "High", complexity: "Medium", description: "Small/medium/large load videos that teach volume visually.", next: "Build filming shot list", mockup: "Storyboard Mockup", becomes: ["Shot list", "Calculator support", "Retargeting content"], notes: "Use beside-truck and in-truck views." },
+        { title: "Previous customer referral code", category: "Referral", status: "Inbox", value: "High", complexity: "Low", description: "Referral code for past customers and partner cards.", next: "Define offer and CRM trigger", mockup: "Referral Flow", becomes: ["Audience segment", "Offer", "Follow-up trigger"], notes: "Pair with review request and reactivation campaign." }
+      ];
+
+      function ideasPage() {
+        return `<section class="hero"><p class="eyebrow">Ideas Inbox</p><h2>Ideas Inbox</h2><h3>Click an idea to open a mockup of what it could become.</h3><p>Every Richard idea can become an opportunity, project, asset, decision or execution path.</p></section><section class="idea-layout"><div class="idea-grid">${previewIdeas.map((idea, index) => ideaTile(idea, index)).join("")}</div><aside class="mockup" id="idea-mockup"></aside></section>`;
+      }
+
+      function ideaTile(idea, index) {
+        return `<button class="idea-tile ${index === 0 ? "active" : ""}" data-idea-index="${index}"><small>${idea.category}</small><h4>${idea.title}</h4><p>${idea.description}</p><p><span class="chip ${idea.status === "Shortlisted" ? "dark" : ""}">${idea.status}</span> <span class="chip">${idea.value}</span> <span class="chip">${idea.complexity}</span></p><p><b>Next:</b> ${idea.next}</p></button>`;
+      }
+
+      function renderIdeaMockup(index) {
+        const idea = previewIdeas[index] || previewIdeas[0];
+        const panel = document.getElementById("idea-mockup");
+        if (!panel) return;
+        panel.innerHTML = `<div class="mockup-hero"><small>${idea.mockup}</small><h3>${idea.title}</h3><p>${idea.description}</p></div><div class="mockup-panel"><h5>What This Could Become</h5><ul>${idea.becomes.map((item) => `<li>${item}</li>`).join("")}</ul></div><div class="mockup-panel"><h5>Next Action</h5><ul><li>${idea.next}</li></ul></div><div class="mockup-panel"><h5>Notes</h5><ul><li>${idea.notes}</li></ul></div>`;
+        document.querySelectorAll(".idea-tile").forEach((tile) => tile.classList.toggle("active", tile.dataset.ideaIndex === String(index)));
+      }
+
+      function showPage(slug) {
+        const selected = pages[slug] || pages["command-centre"];
+        title.textContent = selected.title;
+        document.getElementById("preview-content").innerHTML = slug === "ideas-inbox" ? ideasPage() : selected.html;
+        navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === `#${slug}`));
+        if (slug === "ideas-inbox") {
+          renderIdeaMockup(0);
+          document.querySelectorAll(".idea-tile").forEach((tile) => {
+            tile.addEventListener("click", () => renderIdeaMockup(Number(tile.dataset.ideaIndex)));
+          });
+        }
+      }
+
+      window.addEventListener("hashchange", () => showPage(location.hash.replace("#", "") || "command-centre"));
+      showPage(location.hash.replace("#", "") || "command-centre");
+    </script>
+  </body>
+</html>
